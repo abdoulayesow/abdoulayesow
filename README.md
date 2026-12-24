@@ -39,7 +39,7 @@ Lets sessions of Antigravity CLI, Google's coding agent, find each other, exchan
 
 | Repository | What it is | Status |
 | :--- | :--- | :--- |
-| [digital-ledger](https://github.com/abdoulayesow/digital-ledger-for-small-store-0011-2026) | Offline-first sales and credit ledger for small shops in Guinea, designed for low-end Android phones | MVP |
+| [digital-ledger](https://github.com/abdoulayesow/digital-ledger-for-small-store-0011-2026) | Sales and credit ledger for small shops in Guinea, designed for low-end Android phones and poor connections | Unfinished prototype: sign-in and server sync do not work yet |
 | [ride-app](https://github.com/abdoulayesow/ride-app-guinea-project-007-2025) | Product discovery documents for ride-hailing in Guinea: vision, personas, impact map and story map | Documents only, no code yet |
 
 ## Other things I have built
