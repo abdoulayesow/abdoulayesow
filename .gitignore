@@ -1,0 +1,5 @@
+# Local only: confidential words the public guard searches for
+.claude/private-terms.txt
+.claude/settings.local.json
+.claude/summaries/
+__pycache__/
