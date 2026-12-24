@@ -47,7 +47,7 @@ Lets sessions of Antigravity CLI, Google's coding agent, find each other, exchan
 The code for these is private. I am happy to walk through it.
 
 - **Call greeting scoring.** Transcribes the first 30 seconds of recorded restaurant calls in French and scores the greeting. In testing, Whisper invented speech from recordings that had none, and staff would have been scored on it. Low-confidence transcripts are now recorded as "no speech" instead of getting a score. Accuracy on labelled real calls is still to be measured.
-- **Bip'AI.** Reads smartwatch vitals, compares them with personal or default thresholds, and alerts family on WhatsApp, with SMS as a fallback. Fixed rules trigger the threshold alerts, so they do not depend on a model. Claude looks for slower patterns and can raise its own alert. It is not a medical device.
+- **Bip'AI.** Early pilot, tested on my own watch. It reads smartwatch vitals, compares them with personal or default thresholds, and sends alerts on Telegram, with SMS as a fallback. Fixed rules trigger the threshold alerts, so they do not depend on a model. Claude looks for slower patterns and can raise its own alert. It is not a medical device.
 - **Hermes.** A personal assistant whose language model runs on my own laptop GPU through Ollama. I use it through Telegram, so the model is local but the messages are not.
 
 ## Research

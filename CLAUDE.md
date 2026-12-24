@@ -7,7 +7,7 @@ This repository is Abdoulaye Sow's GitHub profile. `README.md` is shown at githu
 ## Rules
 
 1. **Everything here is public**, including this file, commit messages and git history. Never write client names, street addresses, phone numbers or private project details. Deleting a file later does not remove it from history.
-2. **Every claim needs evidence**: code you have read, a public page, or Abdoulaye's confirmation. Documentation and earlier summaries are not enough for status or numbers. If there is no evidence, leave the claim out.
+2. **Every claim needs evidence**: code you have read, a public page, or Abdoulaye's confirmation. Documentation and earlier summaries are not enough for status or numbers. Read the latest code on GitHub, because local copies can be months old. If there is no evidence, leave the claim out.
 3. **State the real status**: production, MVP, prototype, or documents only. Never imply users, accuracy or uptime that nobody measured.
 4. **Link only to repositories with real content.**
 5. **Ask before every push**, and show the diff first. Commit and push in separate commands.
