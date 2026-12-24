@@ -12,7 +12,7 @@ Houston, TX area. Open to remote work or relocation (Austin, San Francisco, Seat
 
 ## Pulse: running a restaurant from one place
 
-Pulse replaced two separate apps with one platform for sales, expenses, deposits, stock, orders and staff. It runs in production at a restaurant in Guinea, and a second instance now serves a pharmacy. The code is private.
+Pulse replaced two separate apps with one platform for sales, expenses, deposits, stock, orders and staff. It has three paying clients in Conakry, Guinea, including a restaurant and a pharmacy. The code is private.
 
 **The AI part.** Sita, an assistant built on the Claude API, answers the owner's questions about sales and suppliers, and checks loyalty-point activity against receipts.
 
