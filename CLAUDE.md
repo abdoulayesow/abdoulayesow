@@ -27,6 +27,6 @@ This repository is Abdoulaye Sow's GitHub profile. `README.md` is shown at githu
 | `/review-profile` | Runs the checks and a hostile review, and changes nothing |
 | `/update-profile` | Adds or corrects content, with evidence for each claim |
 | `profile-critic` agent | Reads the README as a recruiter, a hiring manager and a staff engineer |
-| `guard-public.py` hook | Blocks Claude's commits and pushes that contain a private term |
+| `guard-public.py` hook | Checks Claude's `git commit`, `git push` and `gh` commands, and blocks them if it finds a private term |
 
-The hook reads `.claude/private-terms.txt`, which git ignores. On a new computer, ask Abdoulaye to restore it; pushes are blocked without it. The hook does not check images or commands typed outside Claude Code, so check those by hand.
+The hook reads `.claude/private-terms.txt`, which git ignores. On a new computer, ask Abdoulaye to restore it; pushes are blocked without it. The format and the limits are at the top of the hook file. It does not check images, PDF or Office files, scripts, or commands typed outside Claude Code, so check those by hand.

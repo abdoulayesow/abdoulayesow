@@ -60,26 +60,40 @@ def check_link(url):
 
 def find_links(text):
     """Return web addresses and relative paths used in the text."""
-    web = {u.rstrip(".,;:!`*") for u in re.findall(r"https?://(?:[^\s()\"'<>]|\([^\s()]*\))+", text)}
-    targets = re.findall(r"\]\(([^)\s]+)", text) + re.findall(r"(?:src|href)=[\"']([^\"']+)", text)
-    local = {t.split("#")[0] for t in targets if not re.match(r"[a-z]+:|#", t, re.I)}
+    web = {u.rstrip(".,;:!`*'") for u in re.findall(r"https?://(?:[^\s()\"<>]|\([^\s()]*\))+", text)}
+    targets = re.findall(r"\]\(([^)\s]+)", text) + re.findall(r"^\s*\[[^\]]+\]:\s*(\S+)", text, re.M)
+    targets += [a or b for a, b in re.findall(r"(?:src|href)=(?:\"([^\"]+)\"|'([^']+)')", text)]
+    local = {urllib.parse.unquote(re.split("[?#]", t)[0]).lstrip("/")
+             for t in targets if not re.match(r"[a-z]+:|//", t, re.I)}
     return sorted(web), sorted(local - {""})
 
 
+def banned_words(text):
+    """Return (line number, word), ignoring tags and addresses but not line breaks."""
+    blank = lambda m: re.sub(r"\S", " ", m[0])
+    visible = re.sub(r"<[^>]*>|https?://\S+", blank, text).lower()
+    return [(visible.count("\n", 0, m.start()) + 1, word) for word in BANNED
+            for m in re.finditer(r"\s+".join(map(re.escape, word.split())), visible)]
+
+
 def main():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    lines = text.splitlines()
-    results = [("ok" if len(lines) <= MAX_LINES else "FAIL", f"{len(lines)} lines (limit {MAX_LINES})")]
-    for number, line in enumerate(lines, 1):
-        results += [("FAIL", f"line {number}: banned wording '{w}'") for w in BANNED
-                    if w in re.sub(r"<[^>]*>|https?://\S+", " ", line).lower()]
-    urls, paths = find_links(text)
-    results += [("ok" if (ROOT / p).exists() else "FAIL", f"file {p}") for p in paths]
-    with ThreadPoolExecutor(8) as pool:
-        results += pool.map(check_link, urls)
     guard = subprocess.run([sys.executable, str(ROOT / ".claude/hooks/guard-public.py"), "--scan"],
                            capture_output=True, text=True)
-    results.append(("FAIL" if guard.returncode else "ok", (guard.stdout or guard.stderr).strip()))
+    if guard.returncode:  # stop before any link is requested or printed
+        print("FAIL", guard.stdout.strip() or "the private term check could not run")
+        return 1
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    count = len(text.splitlines())
+    results = [("ok", guard.stdout.strip()),
+               ("ok" if count <= MAX_LINES else "FAIL", f"{count} lines (limit {MAX_LINES})")]
+    results += [("FAIL", f"line {n}: banned wording '{w}'") for n, w in banned_words(text)]
+    urls, paths = find_links(text)
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
+                             capture_output=True, text=True, check=True).stdout.split("\0")
+    results += [("ok" if any(t == p or t.startswith(p.rstrip("/") + "/") for t in tracked) else "FAIL",
+                 f"file {p}") for p in paths]
+    with ThreadPoolExecutor(8) as pool:
+        results += pool.map(check_link, urls)
     for level, message in results:
         print(f"{level:4} {message}")
     return 1 if any(level == "FAIL" for level, _ in results) else 0
